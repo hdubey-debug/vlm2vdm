@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+for the annotation files in benchmark/film15/data/ (clips.jsonl, items.jsonl, metadata.json).
+
+Copyright (c) 2026 Harsh Dubey. Attribution: Harsh Dubey, VLM2VDM benchmark annotations (2026),
+https://github.com/hdubey-debug/vlm2vdm.
+
+Not covered: the videos. This repository does not contain or redistribute any video or frame. It gives only
+YouTube ids and times; the films and the uploads belong to their rights holders, and downloading them is
+subject to YouTube's terms of service and the law where you are.

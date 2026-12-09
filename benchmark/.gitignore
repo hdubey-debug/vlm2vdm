@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+
+# output of `fetch` and of the examples (videos and frames are never committed)
+media/
+baselines_out/
+*.mp4
+*.mkv
+*.webm
+fetch_report.json

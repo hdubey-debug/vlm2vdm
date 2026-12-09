@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "film15"
+# Python package version (PEP 440). The data version, "0.1.0-draft", is in film15/data/metadata.json.
+version = "0.1.0.dev0"
+description = "Questions about what happens over time in 15-second film clips (draft benchmark; working name)"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+# License: MIT for the code and CC BY 4.0 for the annotations (see LICENSE and LICENSE-ANNOTATIONS).
+
+[project.scripts]
+film15 = "film15.cli:main"
+
+[tool.setuptools]
+packages = ["film15"]
+
+[tool.setuptools.package-data]
+film15 = ["data/*.jsonl", "data/*.json"]

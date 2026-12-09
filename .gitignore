@@ -1,0 +1,27 @@
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model Zoo downloads and weights (fetched from the GitHub Release, never committed)
+zoo/
+*.safetensors
+*.pt
+
+# Videos and frames are never committed
+*.mp4
+frames/
+
+# OS files
+.DS_Store

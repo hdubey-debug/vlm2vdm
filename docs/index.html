@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLM2VDM Demo</title>
+<meta name="description" content="Interactive demo of VLM2VDM: how five calibration methods change a video-language model's probabilities as the frame budget shrinks, plus an explorer for the 500-clip benchmark.">
+<link rel="icon" type="image/png" href="assets/mint-mark.png">
+<link rel="stylesheet" href="assets/colors.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/wordmark.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="brand">
+    <img class="logo" src="assets/mint-logo.png" alt="MINT Lab logo" width="52" height="56">
+    <div class="titles">
+      <h1>VLM2VDM <span class="sub">interactive demo</span></h1>
+      <p class="affil mint-name">Harsh Dubey &middot; South Dakota State University &middot;
+        <span class="g">M</span>ultimodal <span class="g">Int</span>elligence Lab&nbsp;<svg
+          class="leaf" viewBox="0 0 576 512" aria-hidden="true"><path
+          d="M546.2 9.7c-5.6-12.5-21.6-13-28.3-1.2C486.9 62.4 431.4 96 368 96h-80C182 96 96 182 96 288c0 7 .8 13.7 1.5 20.5C161.3 262.8 253.4 224 384 224c8.8 0 16 7.2 16 16s-7.2 16-16 16C132.6 256 26 410.1 2.4 468c-6.6 16.3 1.2 34.9 17.5 41.6 16.4 6.8 35-1.1 41.8-17.3 1.5-3.6 20.9-47.9 71.9-90.6 32.4 43.9 94 85.8 174.9 77.2C465 467.5 576 326.7 576 144c0-44.5-13.9-93.4-29.8-134.3z"/></svg></p>
+    </div>
+  </div>
+  <nav class="links" aria-label="Project links">
+    <a class="btn" id="lnk-repo" href="https://github.com/hdubey-debug/vlm2vdm" target="_blank" rel="noopener"><img src="icons/github.svg" alt="" width="16" height="16">GitHub Repo</a>
+    <a class="btn" id="lnk-colab" href="https://colab.research.google.com/github/hdubey-debug/vlm2vdm/blob/main/notebooks/vlm2vdm_quickstart.ipynb" target="_blank" rel="noopener"><img src="icons/flask-conical.svg" alt="" width="16" height="16">Open in Colab</a>
+    <a class="btn" id="lnk-zoo" href="https://github.com/hdubey-debug/vlm2vdm/releases/tag/v0.1.0" target="_blank" rel="noopener"><img src="icons/file-text.svg" alt="" width="16" height="16">Model Zoo v0.1.0</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Demo sections">
+  <button role="tab" id="tab-models" aria-controls="panel-models" aria-selected="true">Models demo <span class="muted">12 clips</span></button>
+  <button role="tab" id="tab-bench" aria-controls="panel-bench" aria-selected="false">Benchmark &amp; diversity explorer <span class="muted">500 clips</span></button>
+</div>
+
+<main>
+  <section id="panel-models" role="tabpanel" aria-labelledby="tab-models">
+    <p class="lede">Pick a clip, a question and a frame budget. The bars show each method's probability for every
+      answer; the tick marks the ground truth. Fewer frames should mean less confidence, not more.</p>
+    <div id="clip-picker" class="chips" aria-label="Clips"></div>
+    <div class="grid2">
+      <div class="col-video">
+        <div class="video-wrap" id="video-wrap">
+          <iframe id="yt" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="about:blank"></iframe>
+          <div class="dim" id="dim" hidden><span>0 frames: question text only</span></div>
+        </div>
+        <div class="video-meta">
+          <span class="badge" id="ts-badge"></span>
+          <span class="film" id="film-title"></span>
+        </div>
+        <a class="btn btn-primary yt-open" id="yt-open" href="#" target="_blank" rel="noopener">Open at Timestamp on YouTube &#8599;</a>
+        <div class="budget">
+          <label for="budget" class="lbl">Frame budget</label>
+          <input type="range" id="budget" min="0" max="4" step="1" value="0" aria-describedby="budget-out">
+          <div class="budget-ticks" aria-hidden="true"><span>30f</span><span>16f</span><span>8f</span><span>4f</span><span>0f</span></div>
+          <div class="budget-row"><output id="budget-out"></output><span class="pill" id="hit-pill"></span></div>
+          <div id="timeline" class="timeline"></div>
+          <p class="note" id="sampling-note"></p>
+        </div>
+      </div>
+      <div class="col-answer">
+        <div class="ctl">
+          <span class="lbl">Question</span>
+          <div id="query-switch" class="seg"></div>
+        </div>
+        <div class="ctl">
+          <span class="lbl">Method</span>
+          <div id="method-switch" class="seg"></div>
+        </div>
+        <div id="answer" class="answer" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+    <div id="kpis" class="kpis"></div>
+    <div class="validated"><span class="badge badge-warn">validated = false</span>
+      <span>Items were written by Claude Haiku 5.5 from sampled frames and checked by a program, not yet by a person.</span></div>
+    <div class="grid2 bench-grid">
+      <div class="col-map">
+        <div class="map-head">
+          <h2>Where the 500 clips sit in the candidate pool</h2>
+          <label class="toggle"><input type="checkbox" id="toggle-top"><span>Top-500 local D<sub>1</sub></span></label>
+        </div>
+        <canvas id="umap" width="640" height="440" aria-label="2-D map of the candidate pool; click a green point to inspect a clip"></canvas>
+        <p class="note" id="map-legend"></p>
+      </div>
+      <div class="col-inspect">
+        <div id="inspector" class="inspector"><p class="muted">Click a green point or a table row to inspect a clip.</p></div>
+      </div>
+    </div>
+    <div class="table-tools">
+      <input type="search" id="search" placeholder="Search captions, clip ids or films" aria-label="Search clips">
+      <label class="lbl" for="sort">Sort</label>
+      <select id="sort">
+        <option value="d1-desc">Local D&#8321; high &rarr; low</option>
+        <option value="d1-asc">Local D&#8321; low &rarr; high</option>
+        <option value="id">Clip id</option>
+      </select>
+      <span class="muted" id="row-count"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="clip-table">
+        <thead><tr><th>Clip</th><th>Local D&#8321;</th><th>Yes/No</th><th>Choice</th><th>Count</th><th>Scene caption</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <div id="load-error" class="error" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <span><em>VLM2VDM: Evidence-Conditional Calibration for Converting Video-Language Models into Decision Models</em></span>
+  <span class="sep">&middot;</span>
+  <span>Benchmark items: validated = false (machine-written, program-checked, not yet human-reviewed)</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm2vdm"
+version = "0.1.0"
+description = "Model Zoo loader for VLM2VDM: release predictions, frozen calibration heads and the KL-LoRA adapter"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Harsh Dubey" }]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+# the versions of the environment the KL-LoRA adapter was trained in
+gpu = [
+    "torch==2.1.0",
+    "torchvision==0.16.0",
+    "transformers==4.47.0",
+    "safetensors==0.7.0",
+    "accelerate==1.10.1",
+    "tokenizers==0.21.4",
+    "huggingface_hub==0.36.0",
+    "einops==0.8.1",
+]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/hdubey-debug/vlm2vdm"
+
+[tool.setuptools]
+packages = ["vlm2vdm"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+testpaths = ["tests"]

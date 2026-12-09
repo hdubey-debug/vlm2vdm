@@ -1,0 +1,61 @@
+{
+ "name": "film15",
+ "version": "0.1.0-draft",
+ "validated": false,
+ "build_utc": "2026-12-04T02:24:16Z",
+ "n_clips": 500,
+ "n_items": 4260,
+ "n_noul_pairs": 957,
+ "counts": {
+  "primitive": {
+   "noul": 1914,
+   "choice": 1507,
+   "score": 839
+  },
+  "scope": {
+   "local": 1717,
+   "global": 2543
+  },
+  "operator": {
+   "order": 2772,
+   "role": 71,
+   "transition": 551,
+   "causal": 16,
+   "count": 850
+  },
+  "answer": {
+   "noul": {
+    "yes": 957,
+    "no": 957
+   },
+   "choice": {
+    "A": 377,
+    "B": 375,
+    "C": 375,
+    "D": 380
+   },
+   "score": {
+    "0": 191,
+    "1": 347,
+    "2": 245,
+    "3": 50,
+    "4": 6
+   }
+  },
+  "brief_version": {
+   "v3": 166,
+   "v4": 3838,
+   "v5b": 256
+  }
+ },
+ "files": {
+  "clips.jsonl": {
+   "sha256": "986a289eb2b14c300d3bee45865e2b006f73714b8df1e77cb57c1b9feeba4962",
+   "lines": 500
+  },
+  "items.jsonl": {
+   "sha256": "8380c2696f47fc40d89be9340ddbba7696ad3699fae18bd3982c1125fe9a8d9f",
+   "lines": 4260
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "note": "paper Table 3 values (pooled 0f-16f, 500-clip benchmark)",
+ "values": {
+  "log_loss_pool_0f_16f": {
+   "choice": {
+    "View-Head": 1.0462628072948206,
+    "State-Head": 1.0460258248182246,
+    "KL-LoRA": 1.0457946312760926,
+    "Direct": 1.60535456150116,
+    "1-Temp": 1.1042366735296878
+   },
+   "yesno": {
+    "1-Temp": 0.6724812322092936,
+    "Direct": 0.8916319936549327
+   }
+  },
+  "ece_pool_0f_16f": {
+   "choice": {
+    "View-Head": 0.02926656173333311
+   },
+   "yesno": {
+    "1-Temp": 0.08066300460462665
+   }
+  },
+  "accuracy_pool_0f_16f": {
+   "choice": {
+    "View-Head": 0.5525879230258792
+   }
+  }
+ }
+}
